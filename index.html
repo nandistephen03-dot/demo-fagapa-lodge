@@ -173,6 +173,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .plus div{flex-direction:column;gap:2px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.open h1 .w,.open .aside,.horizon{opacity:1;transform:none}.rv{opacity:1;transform:none}}
+
+/* rien ne dépasse sur les petits écrans */
+#quick>*,#quick input,#quick select,.row2>*,.row3>*,.calc>*,.calc .f *,.fld,.fld input,.fld select,.fld textarea,.drawer *{min-width:0}
+.fld input,.fld select,.fld textarea,#quick input,#quick select{width:100%;max-width:100%}
 </style>
 </head>
 <body>
