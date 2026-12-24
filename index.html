@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fagapa Lodge · Djilor, Sine Saloum — démo de refonte</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#f7e3c8;--ink:#22242a;--soft:#545862;--mute:#868a93;--line:rgba(34,36,42,.14);--coral:#df5638;--coral-d:#c2442a;--lagoon:#169c95;--card:rgba(255,255,255,.72);--out:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sky);color:var(--ink);font:400 17px/1.6 Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:color .6s}
+body.night{--ink:#f2efe8;--soft:#c9cad6;--mute:#9a9db0;--line:rgba(242,239,232,.18);--card:rgba(255,255,255,.08)}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:600;margin:0;line-height:1;letter-spacing:-.025em}
+h2{font-size:clamp(38px,5vw,68px)}
+h3{font-size:24px;font-weight:600;letter-spacing:-.01em}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 24px;border-radius:16px;border:0;font:600 16px Onest,sans-serif;cursor:pointer;text-decoration:none;transition:background-color .2s,transform .2s var(--out)}
+.btn:active{transform:scale(.97)}
+.btn.p{background:var(--coral);color:#fff}.btn.p:hover{background:var(--coral-d)}
+.btn.g{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.wa{background:#1f7a4d;color:#fff}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--lagoon);outline-offset:2px}
+
+.demo{background:#22242a;color:#ece8df;font-size:13px;text-align:center;padding:8px 16px}
+.demo a{color:#fff;font-weight:600}
+
+header{position:sticky;top:0;z-index:30;background:inherit}
+header .in{display:flex;align-items:center;gap:18px;height:72px;padding:0 32px;max-width:1280px;margin:0 auto}
+.logo{text-decoration:none;font:600 28px "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.03em;line-height:1}
+.logo small{display:block;font:500 12px Onest,system-ui,sans-serif;letter-spacing:0;color:var(--mute);margin-top:2px}
+.clock{margin-left:auto;display:flex;align-items:center;gap:10px;background:var(--card);backdrop-filter:blur(12px);border-radius:999px;padding:6px 14px 6px 8px;box-shadow:inset 0 0 0 1px var(--line)}
+.clock svg{flex:none}
+.clock b{font:600 15px "Bricolage Grotesque",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.clock span{font-size:13px;color:var(--soft)}
+.lang{display:flex;gap:2px;background:var(--card);backdrop-filter:blur(12px);border-radius:999px;padding:3px;box-shadow:inset 0 0 0 1px var(--line)}
+.lang button{border:0;background:none;font:600 12px Onest,system-ui,sans-serif;padding:6px 10px;border-radius:999px;cursor:pointer;color:var(--mute)}
+.lang button.on{background:var(--ink);color:var(--sky)}
+
+/* ouverture */
+.open{padding:40px 0 24px}
+.open .top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.open h1{font-size:clamp(64px,10.5vw,176px);line-height:.88}
+.open h1 span{display:block}
+.open h1 .w{display:inline-block;opacity:0;transform:translateY(40px);animation:up .9s var(--out) forwards}
+.open .aside{max-width:360px;padding-bottom:14px;opacity:0;animation:up .8s .5s var(--out) forwards}
+.open .aside p{font-size:18px;color:var(--soft);margin:0 0 24px}
+.open .aside .row{display:flex;gap:10px;flex-wrap:wrap}
+@keyframes up{to{opacity:1;transform:none}}
+.horizon{position:relative;margin-top:36px;border-radius:28px;overflow:hidden;height:min(62vh,600px);opacity:0;animation:up 1s .3s var(--out) forwards}
+.horizon img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;will-change:transform}
+.sun{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.horizon .cap{position:absolute;left:20px;bottom:20px;color:#fff;font-size:13px;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+
+/* la journée */
+.hour{padding:112px 0;position:relative}
+.hour .lab{display:flex;align-items:baseline;gap:16px;margin-bottom:28px}
+.hour .lab b{font:600 clamp(72px,9vw,140px)/.8 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--coral)}
+.hour .lab span{font-size:15px;font-weight:600;color:var(--soft)}
+.lead{font-size:19px;color:var(--soft);max-width:560px;margin:18px 0 0}
+.ph{border-radius:24px;overflow:hidden;position:relative;background:rgba(0,0,0,.05)}
+.ph img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.g2.r>:first-child{order:2}
+.tall{aspect-ratio:4/5}.wide{aspect-ratio:3/2}
+
+/* 07h */
+.note{margin-top:22px;display:inline-flex;gap:10px;align-items:center;font-size:15px;padding:10px 14px;border-radius:14px;background:var(--card)}
+
+/* 09h chambres : mosaïque */
+.cases{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:150px;gap:16px;margin-top:40px}
+.cases .ph{border-radius:18px}
+.cases .a{grid-column:span 3;grid-row:span 3}.cases .b{grid-column:span 3;grid-row:span 2}.cases .c{grid-column:span 2;grid-row:span 2}.cases .d{grid-column:span 1;grid-row:span 1}
+.counts{display:flex;gap:28px;margin-top:28px;flex-wrap:wrap}
+.counts div b{display:block;font:600 44px/1 "Bricolage Grotesque",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.counts div span{font-size:14px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips span{font-size:14px;padding:7px 12px;border-radius:999px;background:var(--card);color:var(--soft)}
+
+/* activités */
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin-top:24px}
+.acts div{padding:14px 0;border-top:1px solid var(--line);font-size:16px}
+.acts div small{display:block;color:var(--mute);font-size:14px}
+
+/* 13h */
+.plate{position:relative}
+.plate .ph.main{aspect-ratio:4/3}
+.plate .ph.mini{position:absolute;right:-24px;bottom:-40px;width:46%;aspect-ratio:3/1;box-shadow:0 0 0 8px var(--sky);transition:box-shadow .6s}
+.plus{margin-top:24px;display:grid;gap:10px}
+.plus div{display:flex;gap:12px;align-items:baseline;padding:12px 16px;border-radius:16px;background:var(--card)}
+.plus b{font-weight:600}
+
+/* 16h */
+.play{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:36px}
+.play .ph:first-child{aspect-ratio:4/3;grid-row:span 2}
+.play .ph{aspect-ratio:auto}
+
+/* 19h coucher : plein écran */
+.dusk{padding:0;position:relative;height:100vh;min-height:620px;overflow:hidden;color:#fff}
+.dusk .ph{position:absolute;inset:0;border-radius:0}
+.dusk::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(30,18,24,.75),rgba(30,18,24,0) 55%)}
+.dusk .t{position:absolute;z-index:2;left:0;right:0;bottom:64px}
+.dusk .lab b{color:#ffd2a8}.dusk .lab span{color:rgba(255,255,255,.85)}
+.dusk p{color:rgba(255,255,255,.88);max-width:520px;font-size:19px}
+
+/* 21h nuit */
+.stars{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1s}
+body.night .stars{opacity:1}
+
+/* calculateur */
+.calc{display:grid;grid-template-columns:1.1fr 1fr;gap:0;border-radius:28px;overflow:hidden;background:#fff;color:#22242a;margin-top:40px}
+.calc .f{padding:36px}
+.calc .s{padding:36px;background:#22242a;color:#f2efe8;display:flex;flex-direction:column;gap:12px;font-variant-numeric:tabular-nums}
+.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;font-size:14px;font-weight:500;color:#545862}
+.fld input,.fld select{height:48px;border-radius:12px;border:1.5px solid rgba(34,36,42,.14);background:#f7f4ee;padding:0 14px;font:400 16px Onest,system-ui,sans-serif;color:#22242a}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.forms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.forms button{border:0;border-radius:14px;padding:12px;background:#f7f4ee;font:500 14px Onest,system-ui,sans-serif;color:#22242a;cursor:pointer;text-align:left;box-shadow:inset 0 0 0 1.5px transparent}
+.forms button b{display:block;font:600 16px "Bricolage Grotesque",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.forms button.on{box-shadow:inset 0 0 0 2px var(--coral);background:#fff}
+.s .ln{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:#c9cad6}
+.s .ln.dis{color:#8fe0c9}
+.s .tot{margin-top:auto;padding-top:16px;border-top:1px solid rgba(242,239,232,.18);display:flex;justify-content:space-between;align-items:baseline}
+.s .tot b{font:600 40px "Bricolage Grotesque",system-ui,sans-serif}
+.s small{color:#9a9db0;font-size:13px}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.rules div{padding:20px;border-radius:20px;background:var(--card);font-size:15px;color:var(--soft)}
+.rules b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
+
+/* infos */
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.info div{padding:24px;border-radius:20px;background:var(--card)}
+.info h3{margin-bottom:8px}
+.info p{margin:0;color:var(--soft)}
+footer{padding:56px 0 80px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#22242a;color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;opacity:0;transition:opacity .3s,transform .3s var(--out);z-index:70;max-width:min(440px,90vw);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--out),transform .9s var(--out)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .g2{grid-template-columns:1fr;gap:32px}.g2.r>:first-child{order:0}
+  .open .top{flex-direction:column;align-items:flex-start;gap:24px}
+  .calc{grid-template-columns:1fr}
+  .rules,.info{grid-template-columns:1fr}
+  .clock span{display:none}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  header .in{padding:0 20px;height:64px;gap:12px}
+  .lang{display:none}
+  .open h1{font-size:68px}
+  .horizon{height:52vh;border-radius:22px}
+  .hour{padding:72px 0}
+  .cases{grid-template-columns:1fr 1fr;grid-auto-rows:120px}
+  .cases .a{grid-column:span 2;grid-row:span 2}.cases .b{grid-column:span 2;grid-row:span 2}.cases .c{grid-column:span 1;grid-row:span 1}.cases .d{display:none}
+  .acts{grid-template-columns:1fr}
+  .plate .ph.mini{right:-8px;bottom:-28px;width:56%}
+  .play{grid-template-columns:1fr}.play .ph:first-child{grid-row:auto}.play .ph{aspect-ratio:3/2}
+  .dusk{height:88vh}
+  .calc .f,.calc .s{padding:24px}
+  .forms{grid-template-columns:1fr}
+  .row3{grid-template-columns:1fr 1fr 1fr}
+  .s .tot b{font-size:30px}
+  .logo small{display:none}
+  .plus div{flex-direction:column;gap:2px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.open h1 .w,.open .aside,.horizon{opacity:1;transform:none}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo"><span data-k="demo">Démo de refonte proposée par Nandi Stephen. Ce n'est pas le site officiel du lodge.</span> <a href="avant/" data-k="demoLink">Voir l'avant / après</a></div>
+
+<header><div class="in">
+  <a class="logo" href="#top">fagapa<small data-k="where">Lodge · Djilor, Sine Saloum</small></a>
+  <div class="clock" aria-live="off"><svg id="clockIco" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="6" fill="#df5638"/></svg><b id="clockH">07:00</b><span id="clockT" data-k="t07">Lever du jour</span></div>
+  <div class="lang" role="group" aria-label="Langue"><button class="on" data-l="fr">FR</button><button data-l="en">EN</button></div>
+  <a class="btn p" href="#nuit" data-k="book">Réserver</a>
+</div></header>
+
+<main id="top">
+<section class="open" data-h="07:00" data-t="t07" data-sky="#f7e3c8">
+  <div class="wrap">
+    <div class="top">
+      <h1 id="h1"><span data-k="h1a">Une journée</span><span data-k="h1b">à Djilor</span></h1>
+      <div class="aside">
+        <p data-k="sub">17 chambres les pieds dans l'eau, sur la baie de Senghor, au cœur du delta du Saloum. Voici à quoi ressemble une journée chez nous.</p>
+        <div class="row"><a class="btn p" href="#nuit" data-k="b1">Calculer mon séjour</a><button class="btn wa" data-wa data-k="b2">WhatsApp</button></div>
+      </div>
+    </div>
+    <div class="horizon">
+      <img src="img/aube.jpg" alt="Le ponton du lodge au lever du soleil, un paddle posé sur l'eau calme" id="hImg">
+            <span class="cap" data-k="hCap">7 h, le ponton au lever du soleil</span>
+    </div>
+  </div>
+</section>
+
+<section class="hour" id="h07" data-h="07:30" data-t="t07b" data-sky="#f8ead5">
+  <div class="wrap g2">
+    <div class="rv">
+      <div class="lab"><b>07h</b><span data-k="l07">Le café sur le ponton</span></div>
+      <h2 data-k="h07">La baie est encore lisse comme un miroir</h2>
+      <p class="lead" data-k="p07">Le petit-déjeuner est compris dans toutes les nuitées. On le prend face à l'eau, avec un café italien ou un jus local, avant que le soleil chauffe.</p>
+      <p class="note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v3M12 3v3"/></svg><span data-k="n07">Service au bar, au ponton, à la piscine ou en chambre</span></p>
+    </div>
+    <div class="rv"><div class="ph tall"><img src="img/ponton.jpg" alt="Le long ponton de bois qui avance dans la baie" data-par></div></div>
+  </div>
+</section>
+
+<section class="hour" id="h09" data-h="09:00" data-t="t09" data-sky="#f3ecdf">
+  <div class="wrap">
+    <div class="g2 rv">
+      <div>
+        <div class="lab"><b>09h</b><span data-k="l09">Les cases</span></div>
+        <h2 data-k="h09">Une chambre au fond du jardin tropical</h2>
+      </div>
+      <div>
+        <p class="lead" style="margin-top:0" data-k="p09">Salle de bain, eau chaude, climatisation et wifi dans chaque chambre, et un groupe électrogène pour ne jamais manquer de courant.</p>
+        <div class="counts"><div><b>12</b><span data-k="c1">chambres doubles</span></div><div><b>3</b><span data-k="c2">chambres triples</span></div><div><b>2</b><span data-k="c3">chambres quadruples</span></div></div>
+      </div>
+    </div>
+    <div class="cases rv">
+      <div class="ph a"><img src="img/ch1.jpg" alt="Chambre aux murs blancs, deux lits et une lampe tressée" data-par></div>
+      <div class="ph b"><img src="img/ch2.jpg" alt="Grand lit décoré de fleurs de bougainvillier" data-par></div>
+      <div class="ph c"><img src="img/ch3.jpg" alt="Chambre familiale avec lit double et tapis" data-par></div>
+      <div class="ph c"><img src="img/ch4.jpg" alt="Chambre aux murs roses et moustiquaire" data-par></div>
+      <div class="ph d"><img src="img/ch5.jpg" alt="Salle de bain et lavabo d'une chambre" data-par></div>
+      <div class="ph d"><img src="img/ch6.jpg" alt="Chambre lumineuse avec deux lits simples" data-par></div>
+    </div>
+  </div>
+</section>
+
+<section class="hour" id="h10" data-h="10:00" data-t="t10" data-sky="#e5f0ea">
+  <div class="wrap g2 r">
+    <div class="rv">
+      <div class="lab"><b>10h</b><span data-k="l10">En pirogue</span></div>
+      <h2 data-k="h10">Les îles du Saloum, depuis le ponton</h2>
+      <p class="lead" data-k="p10">La pirogue part du lodge pour les bolongs et les îles. On pêche à la manière des pêcheurs d'ici, on pique-nique, on revient avec le soleil.</p>
+      <div class="acts">
+        <div><span data-k="a1">Visite des îles en pirogue</span><small data-k="a1s">Barbecue sur une île</small></div>
+        <div><span data-k="a2">Pêche en pirogue</span><small data-k="a2s">Techniques locales, départ tôt vers Ndangane</small></div>
+        <div><span data-k="a3">Canoë et paddle</span><small data-k="a3s">Sur la baie, devant le lodge</small></div>
+        <div><span data-k="a4">Une journée entière en pirogue</span><small data-k="a4s">Et les longues excursions sur devis</small></div>
+      </div>
+    </div>
+    <div class="rv"><div class="ph tall"><img src="img/pirogue.jpg" alt="Un piroguier dans un bolong bordé de mangrove" data-par></div></div>
+  </div>
+</section>
+
+<section class="hour" id="h12" data-h="12:00" data-t="t12" data-sky="#def0f1">
+  <div class="wrap g2">
+    <div class="rv">
+      <div class="lab"><b>12h</b><span data-k="l12">La piscine</span></div>
+      <h2 data-k="h12">Entre la piscine et la plage privée</h2>
+      <p class="lead" data-k="p12">Un bassin turquoise sous les cocotiers, la plage privée à quelques pas, des hamacs pour la sieste.</p>
+    </div>
+    <div class="rv"><div class="ph wide"><img src="img/piscine.jpg" alt="La piscine turquoise du lodge, la baie derrière les palmiers" data-par></div></div>
+  </div>
+</section>
+
+<section class="hour" id="h13" data-h="13:00" data-t="t13" data-sky="#f6ead5">
+  <div class="wrap g2 r">
+    <div class="rv">
+      <div class="lab"><b>13h</b><span data-k="l13">À table</span></div>
+      <h2 data-k="h13">Poissons, crustacés et pâtes italiennes</h2>
+      <p class="lead" data-k="p13">Une cuisine locale et internationale, avec des suggestions qui changent tous les jours. Le restaurant est ouvert midi et soir, aussi aux visiteurs.</p>
+      <div class="plus">
+        <div><b data-k="x1">Fagapa Pâtisserie</b><span data-k="x1s">Gâteaux sur commande pour toutes les occasions</span></div>
+        <div><b data-k="x2">Burgers et pizzas maison</b><span data-k="x2s">Sur place ou à emporter</span></div>
+        <div><b data-k="x3">Fêtes et mariages</b><span data-k="x3s">Tout repas spécial sur commande, sous 24 h</span></div>
+      </div>
+    </div>
+    <div class="plate rv"><div class="ph main"><img src="img/crevettes.jpg" alt="Une poêle de crevettes grillées" data-par></div><div class="ph mini"><img src="img/plats.jpg" alt="Plats de poisson et de fruits de mer servis au lodge"></div></div>
+  </div>
+</section>
+
+<section class="hour" id="h16" data-h="16:00" data-t="t16" data-sky="#f4e2c4">
+  <div class="wrap">
+    <div class="g2 rv">
+      <div>
+        <div class="lab"><b>16h</b><span data-k="l16">Le jeu</span></div>
+        <h2 data-k="h16">Des balançoires plantées dans la baie</h2>
+      </div>
+      <p class="lead" style="margin-top:0" data-k="p16">Mini-foot, volley, pétanque, kayaks, hamacs… et ces balançoires au-dessus de l'eau, que tous les enfants finissent par essayer.</p>
+    </div>
+    <div class="play rv">
+      <div class="ph"><img src="img/balancoires.jpg" alt="Des balançoires suspendues au-dessus de l'eau de la baie" data-par></div>
+      <div class="ph"><img src="img/kayak.jpg" alt="Un kayak sur la baie" data-par></div>
+      <div class="ph"><img src="img/pelicans.jpg" alt="Des pélicans posés sur l'eau" data-par></div>
+    </div>
+  </div>
+</section>
+
+<section class="hour" id="h17" data-h="17:30" data-t="t17" data-sky="#f1cf9f">
+  <div class="wrap g2">
+    <div class="rv">
+      <div class="lab"><b>17h</b><span data-k="l17">En charrette</span></div>
+      <h2 data-k="h17">Jusqu'au village d'enfance de Senghor</h2>
+      <p class="lead" data-k="p17">Djilor Djidiack est le village où a grandi Léopold Sédar Senghor. La charrette vous emmène voir sa maison d'enfance, le musée et le marché, entre les rôniers.</p>
+    </div>
+    <div class="rv"><div class="ph wide"><img src="img/charrette.jpg" alt="Une charrette tirée par un cheval sur une piste bordée de rôniers" data-par></div><img src="img/senghor.jpg" alt="Panneau du village de Djilor Djidiack, maison d'enfance de l'ancien président Senghor" style="margin-top:14px;border-radius:16px;width:62%"></div>
+  </div>
+</section>
+
+<section class="hour dusk" id="h19" data-h="19:00" data-t="t19" data-sky="#3a2433">
+  <div class="ph"><img src="img/couchant.jpg" alt="Pélicans sur la baie au coucher du soleil" data-par></div>
+  <div class="t"><div class="wrap">
+    <div class="lab"><b>19h</b><span data-k="l19">Le coucher de soleil</span></div>
+    <h2 data-k="h19">Le moment pour lequel on revient</h2>
+    <p data-k="p19">Le soleil descend sur la baie, les pélicans rentrent. On s'installe au bout du ponton avec un cocktail maison.</p>
+  </div></div>
+</section>
+
+<section class="hour" id="h21" data-h="21:00" data-t="t21" data-sky="#1c2038" style="overflow:hidden">
+  <svg class="stars" id="stars" aria-hidden="true"></svg>
+  <div class="wrap g2 r" style="position:relative">
+    <div class="rv">
+      <div class="lab"><b>21h</b><span data-k="l21">Sous les étoiles</span></div>
+      <h2 data-k="h21">Dîner au bord de l'eau, puis le silence du delta</h2>
+      <p class="lead" data-k="p21">Demi-pension ou pension complète, le dîner se prend face à la baie. Ensuite, il n'y a plus que les étoiles.</p>
+    </div>
+    <div class="rv"><div class="ph wide"><img src="img/diner.jpg" alt="Une table dressée au crépuscule sur la terrasse" data-par></div></div>
+  </div>
+</section>
+
+<section class="hour" id="nuit" data-h="22:00" data-t="t22" data-sky="#1c2038">
+  <div class="wrap">
+    <div class="rv">
+      <div class="lab"><b>22h</b><span data-k="l22">Votre séjour</span></div>
+      <h2 data-k="h22">Combien coûte votre séjour ?</h2>
+      <p class="lead" data-k="p22">Les tarifs du lodge sont par personne et par nuit. Choisissez la formule : le calcul tient compte des réductions et des enfants.</p>
+    </div>
+    <div class="calc rv">
+      <div class="f">
+        <div class="row2">
+          <label class="fld"><span data-k="arr">Arrivée</span><input type="date" id="cIn"></label>
+          <label class="fld"><span data-k="dep">Départ</span><input type="date" id="cOut"></label>
+        </div>
+        <div class="row3">
+          <label class="fld"><span data-k="ad">Adultes</span><select id="cA"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+          <label class="fld"><span data-k="kid">2 à 11 ans</span><select id="cK"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+          <label class="fld"><span data-k="baby">Moins de 2 ans</span><select id="cB"><option selected>0</option><option>1</option><option>2</option></select></label>
+        </div>
+        <p style="font-size:14px;font-weight:500;color:#545862;margin:4px 0 8px" data-k="formT">Formule</p>
+        <div class="forms" id="forms"></div>
+        <button class="btn p" id="send" style="width:100%" data-k="send">Envoyer ma demande au lodge</button>
+      </div>
+      <div class="s" id="sum"></div>
+    </div>
+    <div class="rules">
+      <div><b data-k="r1">Option de 72 h</b><span data-k="r1s">Le lodge garde la chambre 72 h, puis un acompte de 50 % confirme la réservation.</span></div>
+      <div><b data-k="r2">Annulation</b><span data-k="r2s">Acompte remboursé jusqu'à 14 jours avant l'arrivée, non remboursable ensuite.</span></div>
+      <div><b data-k="r3">Horaires</b><span data-k="r3s">Arrivée dès 14 h 30, départ jusqu'à 11 h 30, adaptables sur demande.</span></div>
+    </div>
+    <div class="info">
+      <div><h3 data-k="i1">Venir</h3><p data-k="i1s">Bus direct Dakar–Fimela, ou navette depuis l'aéroport : 45 000 FCFA, jusqu'à 3 personnes.</p></div>
+      <div><h3 data-k="i2">Écrire au lodge</h3><p><a href="tel:+221777841633">+221 77 784 16 33</a> · WhatsApp<br><a href="mailto:fagapalodgesenegal@gmail.com">fagapalodgesenegal@gmail.com</a></p></div>
+      <div><h3 data-k="i3">Ouvert toute l'année</h3><p data-k="i3s">Djilor Djidiack, Fimela, au bord de la baie de Senghor, delta du Saloum.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span>Fagapa Lodge · Djilor Djidiack, Sine Saloum</span>
+  <span data-k="foot">Démo de refonte réalisée par Nandi Stephen · photos et tarifs du site actuel du lodge</span>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let L='fr';
+const fcfa=n=>Math.round(n).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ')+' FCFA';
+const FORMS=[{id:'pd',p:25000,n:{fr:'Petit-déjeuner',en:'Bed & breakfast'}},{id:'dp',p:30000,n:{fr:'Demi-pension',en:'Half board'}},{id:'pc',p:35000,n:{fr:'Pension complète',en:'Full board'}}];
+const EN={demo:"Redesign demo by Nandi Stephen. This is not the lodge's official website.",demoLink:'See before / after',where:'Lodge · Djilor, Sine Saloum',book:'Book',
+h1a:'A day',h1b:'in Djilor',sub:'17 rooms by the water on Senghor Bay, in the heart of the Saloum Delta. Here is what a day with us looks like.',b1:'Price my stay',b2:'WhatsApp',hCap:'7 am, the jetty at sunrise',
+t07:'Sunrise',t07b:'Breakfast',t09:'The rooms',t10:'By pirogue',t12:'Pool time',t13:'Lunch',t16:'Play time',t17:'By cart',t19:'Sunset',t21:'Under the stars',t22:'Your stay',
+l07:'Coffee on the jetty',h07:'The bay is still as smooth as a mirror',p07:'Breakfast is included in every night. Have it facing the water, with Italian coffee or a local juice, before the sun gets hot.',n07:'Served at the bar, on the jetty, by the pool or in your room',
+l09:'The rooms',h09:'A room at the end of the tropical garden',p09:'Bathroom, hot water, air conditioning and Wi-Fi in every room, plus a generator so the power never goes out.',c1:'double rooms',c2:'triple rooms',c3:'quadruple rooms',
+l10:'By pirogue',h10:'The Saloum islands, straight from the jetty',p10:'The pirogue leaves from the lodge for the bolongs and islands. Fish the local way, picnic, come back with the sun.',a1:'Island trip by pirogue',a1s:'Barbecue on an island',a2:'Pirogue fishing',a2s:'Local techniques, early start towards Ndangane',a3:'Canoe and paddle board',a3s:'On the bay, in front of the lodge',a4:'A full day by pirogue',a4s:'Longer excursions on request',
+l12:'The pool',h12:'Between the pool and the private beach',p12:'A turquoise pool under the palm trees, the private beach a few steps away, hammocks for a nap.',
+l13:'Lunch',h13:'Fish, shellfish and Italian pasta',p13:'Local and international cooking, with suggestions that change every day. The restaurant is open for lunch and dinner, to visitors too.',x1:'Fagapa Pâtisserie',x1s:'Cakes to order for every occasion',x2:'Homemade burgers and pizzas',x2s:'Eat in or take away',x3:'Parties and weddings',x3s:'Any special meal to order, 24 hours ahead',
+l16:'Play time',h16:'Swings planted in the bay',p16:'Five-a-side, volleyball, pétanque, kayaks, hammocks… and those swings above the water that every child ends up trying.',
+l17:'By cart',h17:'To Senghor’s childhood village',p17:'Djilor Djidiack is the village where Léopold Sédar Senghor grew up. The horse cart takes you to his childhood home, the museum and the market, through the palm groves.',
+l19:'Sunset',h19:'The moment people come back for',p19:'The sun sinks over the bay and the pelicans head home. Settle at the end of the jetty with a house cocktail.',
+l21:'Under the stars',h21:'Dinner by the water, then the silence of the delta',p21:'Half or full board, dinner is served facing the bay. After that, there are only the stars.',
+l22:'Your stay',h22:'How much will your stay cost?',p22:'The lodge’s rates are per person per night. Pick a plan: the total includes discounts and children.',arr:'Check-in',dep:'Check-out',ad:'Adults',kid:'Age 2 to 11',baby:'Under 2',formT:'Plan',send:'Send my request to the lodge',
+r1:'72-hour hold',r1s:'The lodge holds the room for 72 hours, then a 50% deposit confirms the booking.',r2:'Cancellation',r2s:'Deposit refunded up to 14 days before arrival, non-refundable after that.',r3:'Times',r3s:'Check-in from 2:30 pm, check-out by 11:30 am, flexible on request.',
+i1:'Getting here',i1s:'Direct bus Dakar–Fimela, or an airport shuttle: 45,000 FCFA, up to 3 people.',i2:'Contact the lodge',i3:'Open all year',i3s:'Djilor Djidiack, Fimela, on Senghor Bay, Saloum Delta.',
+foot:'Redesign demo by Nandi Stephen · photos and rates from the lodge’s current website',
+perP:'per person per night',nights:'nights',night:'night',adults:'adult(s)',kids:'child(ren) at half price',babies:'baby(ies), free',disc:'Long-stay discount',total:'Estimated total',dep50:'Deposit to confirm (50%)',needD:'Choose your dates first',waT:'On the real site, this button opens the lodge’s WhatsApp.',sentT:'On the real site, your request goes to the lodge on WhatsApp with these details. Here nothing is sent: it’s a demo.'};
+const FR={};document.querySelectorAll('[data-k]').forEach(e=>{if(!(e.dataset.k in FR))FR[e.dataset.k]=e.textContent});
+Object.assign(FR,{t07:'Lever du jour',t07b:'Petit-déjeuner',t09:'Les cases',t10:'En pirogue',t12:'La piscine',t13:'Le déjeuner',t16:'Le jeu',t17:'En charrette',t19:'Coucher de soleil',t21:'Sous les étoiles',t22:'Votre séjour',perP:'par personne et par nuit',nights:'nuits',night:'nuit',adults:'adulte(s)',kids:'enfant(s) à moitié prix',babies:'bébé(s), gratuit',disc:'Réduction long séjour',total:'Total estimé',dep50:'Acompte pour confirmer (50 %)',needD:'Choisissez d\'abord vos dates',waT:'Dans le vrai site, ce bouton ouvre le WhatsApp du lodge.',sentT:'Dans le vrai site, votre demande part au lodge sur WhatsApp avec ces détails. Ici, rien n\'est envoyé : c\'est une démo.'});
+const T=k=>(L==='en'?EN:FR)[k]||FR[k]||k;
+
+function splitH1(){document.querySelectorAll('#h1>span').forEach((s,i)=>{s.innerHTML=T(s.dataset.k).split(' ').map((w,j)=>`<span class="w" style="animation-delay:${(.05+i*.14+j*.07).toFixed(2)}s">${w}</span>`).join(' ')})}
+
+/* calculateur */
+let form='dp';
+const iso=d=>d.toISOString().slice(0,10);
+const today=new Date();$('cIn').value=iso(new Date(today.getTime()+86400e3*14));$('cOut').value=iso(new Date(today.getTime()+86400e3*17));$('cIn').min=$('cOut').min=iso(today);
+const nights=()=>Math.max(0,Math.round((new Date($('cOut').value)-new Date($('cIn').value))/86400e3));
+function renderForms(){$('forms').innerHTML=FORMS.map(f=>`<button class="${f.id===form?'on':''}" data-f="${f.id}" aria-pressed="${f.id===form}"><b>${fcfa(f.p)}</b>${f.n[L]}</button>`).join('');$('forms').querySelectorAll('button').forEach(b=>b.onclick=()=>{form=b.dataset.f;renderForms();renderSum()})}
+function renderSum(){const f=FORMS.find(x=>x.id===form),n=nights(),a=+$('cA').value,k=+$('cK').value,b=+$('cB').value;
+ const base=f.p*n*(a+k*.5);const r=n>6?.15:n>2?.10:0;const tot=base*(1-r);
+ $('sum').innerHTML=`<small>${f.n[L]} · ${fcfa(f.p)} ${T('perP')}</small>
+ <div class="ln"><span>${n} ${n>1?T('nights'):T('night')} × ${a} ${T('adults')}</span><span>${fcfa(f.p*n*a)}</span></div>
+ ${k?`<div class="ln"><span>${k} ${T('kids')}</span><span>${fcfa(f.p*n*k*.5)}</span></div>`:''}
+ ${b?`<div class="ln"><span>${b} ${T('babies')}</span><span>0 FCFA</span></div>`:''}
+ ${r?`<div class="ln dis"><span>${T('disc')} (−${r*100} %)</span><span>−${fcfa(base*r)}</span></div>`:''}
+ <div class="tot"><span>${T('total')}</span><b>${fcfa(tot)}</b></div><div class="ln"><span>${T('dep50')}</span><span>${fcfa(tot/2)}</span></div>`}
+['cIn','cOut','cA','cK','cB'].forEach(i=>$(i).addEventListener('change',renderSum));
+$('send').onclick=()=>{if(nights()<1)return say(T('needD'));say(T('sentT'))};
+document.addEventListener('click',e=>{if(e.target.closest('[data-wa]'))say(T('waT'))});
+let tt;function say(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),3200)}
+
+/* langue */
+function applyLang(){document.documentElement.lang=L;document.querySelectorAll('[data-k]').forEach(e=>{const v=T(e.dataset.k);if(v&&e.children.length===0)e.textContent=v});document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));splitH1();renderForms();renderSum();lastSec=null;sky()}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;applyLang()});
+
+/* étoiles */
+(function(){const s=$('stars');let h='';for(let i=0;i<120;i++){const x=Math.random()*100,y=Math.random()*100,r=Math.random()*1.3+.3;h+=`<circle cx="${x}%" cy="${y}%" r="${r}" fill="#fff" opacity="${(Math.random()*.6+.2).toFixed(2)}"/>`}s.innerHTML=h;s.setAttribute('width','100%');s.setAttribute('height','100%')})();
+
+/* le ciel qui change avec l'heure */
+const secs=[...document.querySelectorAll('[data-sky]')];
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+const lum=c=>(c[0]*299+c[1]*587+c[2]*114)/1000;
+let lastSec=null;
+function sky(){const mid=innerHeight*.5;let i=0;for(let j=0;j<secs.length;j++){if(secs[j].getBoundingClientRect().top<=mid)i=j}
+ const a=secs[i],b=secs[Math.min(i+1,secs.length-1)];const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();
+ let t=0;if(a!==b){t=Math.min(1,Math.max(0,(mid-ra.top)/(rb.top-ra.top)));t=Math.max(0,(t-.6)/.4)}
+ const c=mix(hex(a.dataset.sky),hex(b.dataset.sky),t);document.body.style.background=`rgb(${c})`;document.body.classList.toggle('night',lum(c)<110);
+ if(lastSec!==a){lastSec=a;$('clockH').textContent=a.dataset.h;$('clockT').textContent=T(a.dataset.t);
+  const hh=parseInt(a.dataset.h);const day=hh<19;const ico=$('clockIco');
+  ico.innerHTML=day?`<circle cx="13" cy="13" r="6" fill="#df5638"/><g stroke="#df5638" stroke-width="1.6" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(d=>{const r=d*Math.PI/180;return `<line x1="${13+Math.cos(r)*9}" y1="${13+Math.sin(r)*9}" x2="${13+Math.cos(r)*11.5}" y2="${13+Math.sin(r)*11.5}"/>`}).join('')}</g>`:`<path d="M17 4a9 9 0 1 0 5 15A8 8 0 0 1 17 4z" fill="#f2d48a"/>`}}
+
+/* apparitions et parallaxe */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const pars=[...document.querySelectorAll('[data-par]')];
+function frame(){sky();
+ if(!reduce){
+  
+}
+ requestAnimationFrame(frame)}
+applyLang();requestAnimationFrame(frame);
+</script>
+</body>
+</html>
